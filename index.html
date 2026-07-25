@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALL BOMBER Bot</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-primary: #58a6ff;
+            --text-secondary: #8b949e;
+            --btn-bg: #238636;
+            --btn-hover: #2ea043;
+            --btn-disabled: #21262d;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --danger-color: #f85149;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .banner {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .banner h1 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .credits {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 6px;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .lock-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .lock-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--danger-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .channel-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .channel-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #c9d1d9;
+        }
+
+        .btn-follow {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #1f6beb;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-follow:hover {
+            background-color: #388bfd;
+        }
+
+        .btn-verify {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--btn-disabled);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: not-allowed;
+            transition: all 0.2s ease;
+            margin-top: 6px;
+        }
+
+        .btn-verify.active {
+            background-color: var(--btn-bg);
+            color: #ffffff;
+            border-color: transparent;
+            cursor: pointer;
+        }
+
+        .btn-verify.active:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .bot-section {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .bot-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bot-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #c9d1d9;
+        }
+
+        .btn-open {
+            display: inline-block;
+            width: 100%;
+            padding: 10px 16px;
+            background-color: var(--btn-bg);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-open:hover {
+            background-color: var(--btn-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="banner">
+            <h1>CALL BOMBER BOT Link</h1>
+            <p class="credits">Created By Nawab Zada Hacker ☠️🙌🦅</p>
+            <p class="disclaimer">This Tool is only for Educational purposes please don't use wrong.</p>
+        </header>
+
+        <div class="lock-card" id="lockCard">
+            <span class="lock-title">1st follow my whatsapp channes then tool unlock</span>
+
+            <div class="channel-item">
+                <span class="channel-name">1st channel</span>
+                <a href="https://whatsapp.com/channel/0029VbB47ttDDmFNztpnZf2m" target="_blank" rel="noopener noreferrer" class="btn-follow" onclick="trackClick(0)">Follow Channel</a>
+            </div>
+
+            <div class="channel-item">
+                <span class="channel-name">2nd Channel</span>
+                <a href="https://whatsapp.com/channel/0029VaUjhPYIt5rvVy9fpg3R" target="_blank" rel="noopener noreferrer" class="btn-follow" onclick="trackClick(1)">Follow Channel</a>
+            </div>
+
+            <div class="channel-item">
+                <span class="channel-name">3rd Channel</span>
+                <a href="https://whatsapp.com/channel/0029VbBiFfJ3LdQN3IBsgF2q" target="_blank" rel="noopener noreferrer" class="btn-follow" onclick="trackClick(2)">Follow Channel</a>
+            </div>
+
+            <button class="btn-verify" id="verifyBtn" onclick="verifyUnlock()" disabled>Verify</button>
+        </div>
+
+        <main class="bot-section" id="botSection">
+            <div class="bot-card">
+                <span class="bot-title">Call Bomber Bot</span>
+                <a href="https://t.me/Bombxcall_bot" target="_blank" rel="noopener noreferrer" class="btn-open">Open Bot</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const clickedChannels = [false, false, false];
+
+        function trackClick(index) {
+            clickedChannels[index] = true;
+            checkStatus();
+        }
+
+        function checkStatus() {
+            if (clickedChannels.every(Boolean)) {
+                const btn = document.getElementById('verifyBtn');
+                btn.classList.add('active');
+                btn.removeAttribute('disabled');
+            }
+        }
+
+        function verifyUnlock() {
+            if (clickedChannels.every(Boolean)) {
+                document.getElementById('lockCard').style.display = 'none';
+                document.getElementById('botSection').style.display = 'flex';
+            }
+        }
+    </script>
+
+</body>
+</html>
